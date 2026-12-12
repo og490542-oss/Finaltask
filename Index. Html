@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>التخزين السحابي Google Drive</title>
+<style>
+  body { font-family: Arial; background: #f0f4f8; margin: 0; padding: 20px; color: #222; }
+  .box { background: white; max-width: 800px; margin: auto; padding: 25px; border-radius: 15px; box-shadow: 0 0 15px #ccc; }
+  h1 { color: #0b57d0; text-align: center; }
+  h2 { color: #0b57d0; border-bottom: 2px solid #0b57d0; padding-bottom: 5px; }
+  img { width: 100%; border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+  th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+  th { background: #0b57d0; color: white; }
+  button { background: #0b57d0; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 16px; }
+  .dark { background: #222 !important; color: white !important; }
+  .dark .box { background: #333; color: white; }
+  a { color: #0b57d0; }
+</style>
+</head>
+<body>
+<div class="box" id="mainBox">
+
+  <h1>التخزين السحابي: Google Drive</h1>
+  <p><strong>الاسم:</strong> عمر جمال فتحي العوضي</p>
+  <p><strong>الرقم الجامعي:</strong> 2501204</p>
+  <p><strong>رقم السكشن:</strong> 101</p>
+  <p><strong>المقرر:</strong> تطبيقات الإنترنت والمنصات الإلكترونية</p>
+
+  <button onclick="changeMode()">🌙 / ☀️ تغيير الوضع</button>
+  <hr>
+
+  <h2>المقدمة</h2>
+  <p>في الماضي كنا بنحفظ ملفاتنا على <strong>فلاشة أو على جهاز الكمبيوتر</strong>، ولو الجهاز باظ كانت الملفات بتضيع. لكن مع <strong>التخزين السحابي</strong> بقينا نقدر نحفظ ملفاتنا على الإنترنت ونوصلها من أي مكان ومن أي جهاز.</p>
+  <p>ومن أشهر خدمات التخزين السحابي هو <strong>Google Drive</strong> اللي بتقدمه شركة جوجل، وبيسمح لنا نحفظ الصور والفيديوهات والملفات ونشاركها بسهولة.</p>
+
+  <img src="drive.jpg" alt="صورة توضح خدمة Google Drive للتخزين السحابي">
+
+  <h2>عرض الموضوع</h2>
+  <h3>إزاي Google Drive بيشتغل؟</h3>
+  <p>فكرة جوجل درايف بسيطة: انت بترفع الملف من موبايلك أو الكمبيوتر، وهو بيتخزن على <strong>سيرفرات جوجل</strong> على الإنترنت. بعد كده تقدر تفتحه من أي موبايل تاني بمجرد ما تدخل بحسابك.</p>
+
+  <h3>مميزات Google Drive</h3>
+  <p>1. <b>مساحة مجانية:</b> بيديك 15 جيجا مجاناً.</p>
+  <p>2. <b>المشاركة:</b> تقدر تبعت الملف لصحابك بلينك واحد.</p>
+  <p>3. <b>الأمان:</b> لو موبايلك ضاع، ملفاتك لسه موجودة.</p>
+  <p>4. <b>العمل الجماعي:</b> أكتر من واحد يعدل في نفس الملف في نفس الوقت.</p>
+
+  <h3>جربي بنفسك: احسب المساحة</h3>
+  <p>اكتب عدد الصور اللي عندك:</p>
+  <input type="number" id="num" placeholder="مثال: 100">
+  <button onclick="calc()">احسب</button>
+  <p id="result"></p>
+
+  <h3>مقارنة بين طرق التخزين</h3>
+  <table>
+    <tr>
+      <th>طريقة التخزين</th>
+      <th>المساحة</th>
+      <th>المشاركة</th>
+      <th>الأمان لو الجهاز ضاع</th>
+    </tr>
+    <tr>
+      <td><strong>Google Drive</strong></td>
+      <td>15 جيجا مجاناً</td>
+      <td>سهلة بلينك</td>
+      <td>الملفات محفوظة</td>
+    </tr>
+    <tr>
+      <td>الفلاشة USB</td>
+      <td>حسب حجمها</td>
+      <td>لازم تسلمها باليد</td>
+      <td>الملفات بتضيع</td>
+    </tr>
+    <tr>
+      <td>الكمبيوتر</td>
+      <td>كبيرة</td>
+      <td>صعبة</td>
+      <td>الملفات بتضيع</td>
+    </tr>
+  </table>
+
+  <h2>المراجع</h2>
+  <ul>
+    <li><a href="https://www.google.com/drive/" target="_blank">الموقع الرسمي لـ Google Drive</a></li>
+    <li><a href="https://support.google.com/drive/answer/2424384" target="_blank">شرح Google Drive من دعم جوجل</a></li>
+    <li><a href="https://ar.wikipedia.org/wiki/جوجل_درايف" target="_blank">Google Drive على ويكيبيديا</a></li>
+  </ul>
+
+</div>
+
+<script>
+function changeMode(){
+  document.body.classList.toggle('dark');
+}
+function calc(){
+  let n = document.getElementById('num').value;
+  let size = n * 3;
+  document.getElementById('result').innerHTML = "هتحتاج تقريباً <strong>" + size + " ميجا</strong> عشان الصور دي";
+}
+</script>
+</body>
+</html>
